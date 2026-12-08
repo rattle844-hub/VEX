@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEX — Kendali Tarif, Ruang Lingkup & Portal Klien</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #111111;
+      --surface-2: #171717;
+      --border: #242424;
+      --text: #f5f5f5;
+      --muted: #8a8a8a;
+      --accent: #ffffff;
+      --accent-text: #080808;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 20px 16px 64px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.22em; }
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+    }
+    .hero { margin-bottom: 28px; }
+    .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 620px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; background: var(--surface); border: 1px solid var(--border); padding: 20px; }
+    .panel.active { display: block; }
+    .panel-title { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #666; }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .out-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 14px;
+      margin-top: 6px;
+    }
+    .out-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .out-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .btn-ghost.active { border-color: var(--accent); background: #1f1f1f; }
+
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 12px;
+      color: #d4d4d4;
+    }
+    .status-msg { font-size: 12px; color: #a3e635; margin-left: 10px; }
+    .portal-box { border: 1px solid #333; background: var(--bg); padding: 18px; margin-top: 12px; }
+    .portal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .list-item { font-size: 13px; padding: 8px 0; border-bottom: 1px solid #191919; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">VEX</div>
+      <div class="badge">BATCH 01 · 25 SLOTS</div>
+    </header>
+
+    <section class="hero">
+      <h1>Kendali penuh atas tarif, ruang lingkup, dan wibawa proyek.</h1>
+      <p>Hitung batas harga anti-boncos, kunci aturan revisi sebelum mulai, dan tampilkan status proyek yang rapi untuk klien.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="rate">01 · RATE</button>
+      <button class="tab-btn" data-tab="scope">02 · SCOPE</button>
+      <button class="tab-btn" data-tab="portal">03 · PORTAL</button>
+      <button class="tab-btn" data-tab="waitlist">04 · WAITLIST</button>
+    </div>
+
+    <div id="rate" class="panel active">
+      <div class="panel-title">Rate Engine</div>
+      <div class="panel-sub">Hitung harga proyek berdasarkan target bulanan, jam kerja, dan biaya operasional.</div>
+      <div class="grid-2">
+        <div>
+          <label>Target Penghasilan Bulanan (Rp)</label>
+          <input type="number" id="targetIncome" value="15000000" />
+        </div>
+        <div>
+          <label>Kapasitas Jam Kerja Produktif / Bulan</label>
+          <input type="number" id="monthlyHours" value="120" />
+        </div>
+        <div>
+          <label>Estimasi Jam Kerja Proyek Ini</label>
+          <input type="number" id="projectHours" value="25" />
+        </div>
+        <div>
+          <label>Biaya Tools / Operasional Proyek (Rp)</label>
+          <input type="number" id="projectCost" value="500000" />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="out-card">
+          <div class="out-label">Minimum (Anti-Rugi)</div>
+          <div class="out-val" id="outMin">Rp 0</div>
+        </div>
+        <div class="out-card">
+          <div class="out-label">Standar (+20% Buffer)</div>
+          <div class="out-val" id="outStd">Rp 0</div>
+        </div>
+        <div class="out-card">
+          <div class="out-label">Prioritas (+50%)</div>
+          <div class="out-val" id="outPri">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="scope" class="panel">
+      <div class="panel-title">Scope Lock</div>
+      <div class="panel-sub">Kunci batasan kerja dan biaya tambahan sebelum proyek berjalan.</div>
+      <div class="grid-2">
+        <div>
+          <label>Nama Proyek / Klien</label>
+          <input type="text" id="scopeProject" value="Redesign Landing Page — Klien A" />
+        </div>
+        <div>
+          <label>Biaya per Revisi Tambahan (Rp)</label>
+          <input type="number" id="extraRevisionFee" value="350000" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Termasuk dalam Ruang Lingkup (1 baris = 1 poin)</label>
+          <textarea id="scopeIncluded">Desain desktop & mobile (hingga 5 bagian)
+1x putaran revisi minor sesuai brief awal
+Serah terima file siap pakai</textarea>
+        </div>
+        <div>
+          <label>Di Luar Ruang Lingkup (1 baris = 1 poin)</label>
+          <textarea id="scopeExcluded">Penulisan copywriting dari nol
+Integrasi sistem pihak ketiga kompleks
+Perubahan arah desain setelah disetujui</textarea>
+        </div>
+      </div>
+      <button class="btn" id="copyScopeBtn">Salin Ringkasan Kesepakatan</button>
+      <span class="status-msg" id="copyStatus"></span>
+      <pre id="scopeOutput"></pre>
+    </div>
+
+    <div id="portal" class="panel">
+      <div class="panel-title">Client Portal Preview</div>
+      <div class="panel-sub">Tampilan status proyek ringkas untuk dibagikan ke klien.</div>
+      <div class="grid-2">
+        <div>
+          <label>Nama Proyek</label>
+          <input type="text" id="portalTitle" value="Sistem Identitas & Kit Klien" />
+        </div>
+        <div>
+          <label>Status Pembayaran</label>
+          <select id="portalPayment">
+            <option value="DP 50% Diterima">DP 50% Diterima</option>
+            <option value="Lunas 100%">Lunas 100%</option>
+            <option value="Menunggu DP">Menunggu DP</option>
+          </select>
+        </div>
+      </div>
+      <label>Ubah Tahap Aktif</label>
+      <div id="stageButtons">
+        <button class="btn-ghost active" data-stage="Brief & Kunci Scope">Brief & Kunci Scope</button>
+        <button class="btn-ghost" data-stage="Eksekusi Utama">Eksekusi Utama</button>
+        <button class="btn-ghost" data-stage="Review Klien">Review Klien</button>
+        <button class="btn-ghost" data-stage="Selesai">Selesai</button>
+      </div>
+
+      <div class="portal-box">
+        <div class="portal-head">
+          <div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:0.1em;">VEX CLIENT VIEW</div>
+            <div style="font-size:18px;font-weight:700;" id="pViewTitle">Sistem Identitas & Kit Klien</div>
+          </div>
+          <div class="badge" id="pViewStage">Brief & Kunci Scope</div>
+        </div>
+        <div class="list-item"><span>Pembayaran</span><strong id="pViewPay">DP 50% Diterima</strong></div>
+        <div class="list-item"><span>Aturan Revisi</span><span>Sesuai kesepakatan Scope Lock</span></div>
+        <div class="list-item"><span>Permintaan Tambahan</span><span>Dihitung terpisah sebagai add-on</span></div>
+      </div>
+    </div>
+
+    <div id="waitlist" class="panel">
+      <div class="panel-title">Antrean Batch 01</div>
+      <div class="panel-sub">Akses awal dibuka bertahap. Daftarkan kontak untuk masuk urutan pertama.</div>
+      <form id="waitlistForm">
+        <label>Nama / Brand</label>
+        <input type="text" id="wlName" placeholder="Contoh: Studio Raka" required />
+        <label>WhatsApp atau Email</label>
+        <input type="text" id="wlContact" placeholder="08xxxxxxxxxx atau nama@email.com" required />
+        <button type="submit" class="btn">Masuk Daftar Tunggu</button>
+      </form>
+      <div id="wlResult" style="margin-top:14px;font-size:13px;color:#d4d4d4;"></div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const rateIds = ["targetIncome", "monthlyHours", "projectHours", "projectCost"];
+    function calcRate() {
+      const target = Math.max(0, Number(document.getElementById("targetIncome").value) || 0);
+      const mHours = Math.max(1, Number(document.getElementById("monthlyHours").value) || 1);
+      const pHours = Math.max(0, Number(document.getElementById("projectHours").value) || 0);
+      const cost = Math.max(0, Number(document.getElementById("projectCost").value) || 0);
+
+      const minPrice = (target / mHours) * pHours + cost;
+      const stdPrice = minPrice * 1.2;
+      const priPrice = stdPrice * 1.25;
+
+      document.getElementById("outMin").textContent = fmt(minPrice);
+      document.getElementById("outStd").textContent = fmt(stdPrice);
+      document.getElementById("outPri").textContent = fmt(priPrice);
+      saveState();
+    }
+    rateIds.forEach((id) => document.getElementById(id).addEventListener("input", calcRate));
+
+    const scopeIds = ["scopeProject", "extraRevisionFee", "scopeIncluded", "scopeExcluded"];
+    function renderScope() {
+      const proj = document.getElementById("scopeProject").value.trim() || "Proyek";
+      const fee = fmt(document.getElementById("extraRevisionFee").value);
+      const inc = document.getElementById("scopeIncluded").value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const exc = document.getElementById("scopeExcluded").value.split("\n").map((s) => s.trim()).filter(Boolean);
+
+      const text = [
+        `KESPAKATAN RUANG LINGKUP — ${proj}`,
+        ``,
+        `TERMASUK:`,
+        ...(inc.length ? inc.map((i) => `- ${i}`) : ["- Sesuai brief disepakati"]),
+        ``,
+        `DI LUAR RUANG LINGKUP:`,
+        ...(exc.length ? exc.map((e) => `- ${e}`) : ["- Permintaan di luar poin di atas"]),
+        ``,
+        `BIAYA REVISI TAMBAHAN: ${fee} / permintaan`
+      ].join("\n");
+
+      document.getElementById("scopeOutput").textContent = text;
+      saveState();
+    }
+    scopeIds.forEach((id) => document.getElementById(id).addEventListener("input", renderScope));
+
+    document.getElementById("copyScopeBtn").addEventListener("click", () => {
+      const txt = document.getElementById("scopeOutput").textContent;
+      navigator.clipboard?.writeText(txt);
+      const st = document.getElementById("copyStatus");
+      st.textContent = "Tersalin.";
+      setTimeout(() => (st.textContent = ""), 2000);
+    });
+
+    let currentStage = "Brief & Kunci Scope";
+    document.querySelectorAll("#stageButtons .btn-ghost").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#stageButtons .btn-ghost").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentStage = btn.dataset.stage;
+        renderPortal();
+      });
+    });
+
+    function renderPortal() {
+      document.getElementById("pViewTitle").textContent = document.getElementById("portalTitle").value || "Proyek";
+      document.getElementById("pViewPay").textContent = document.getElementById("portalPayment").value;
+      document.getElementById("pViewStage").textContent = currentStage;
+      saveState();
+    }
+    document.getElementById("portalTitle").addEventListener("input", renderPortal);
+    document.getElementById("portalPayment").addEventListener("change", renderPortal);
+
+    document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("wlName").value.trim();
+      const contact = document.getElementById("wlContact").value.trim();
+      const list = JSON.parse(localStorage.getItem("vex_waitlist") || "[]");
+      list.push({ name, contact, at: new Date().toISOString() });
+      localStorage.setItem("vex_waitlist", JSON.stringify(list));
+      document.getElementById("wlResult").textContent = `Tercatat di urutan #${list.length} untuk Batch 01 (${name}).`;
+      e.target.reset();
+    });
+
+    function saveState() {
+      const data = {
+        targetIncome: document.getElementById("targetIncome").value,
+        monthlyHours: document.getElementById("monthlyHours").value,
+        projectHours: document.getElementById("projectHours").value,
+        projectCost: document.getElementById("projectCost").value,
+        scopeProject: document.getElementById("scopeProject").value,
+        extraRevisionFee: document.getElementById("extraRevisionFee").value,
+        scopeIncluded: document.getElementById("scopeIncluded").value,
+        scopeExcluded: document.getElementById("scopeExcluded").value,
+        portalTitle: document.getElementById("portalTitle").value,
+        portalPayment: document.getElementById("portalPayment").value,
+        currentStage
+      };
+      localStorage.setItem("vex_state_v1", JSON.stringify(data));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("vex_state_v1");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        Object.keys(d).forEach((k) => {
+          if (k === "currentStage") {
+            currentStage = d[k];
+            document.querySelectorAll("#stageButtons .btn-ghost").forEach((b) => {
+              b.classList.toggle("active", b.dataset.stage === currentStage);
+            });
+          } else if (document.getElementById(k)) {
+            document.getElementById(k).value = d[k];
+          }
+        });
+      } catch (_) {}
+    }
+
+    loadState();
+    calcRate();
+    renderScope();
+    renderPortal();
+  </script>
+</body>
+</html>
