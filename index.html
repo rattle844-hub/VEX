@@ -3,415 +3,780 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VEX — Kendali Tarif, Ruang Lingkup & Portal Klien</title>
+  <title>VEX — Deal Architect</title>
   <style>
     :root {
-      --bg: #080808;
-      --surface: #111111;
-      --surface-2: #171717;
-      --border: #242424;
-      --text: #f5f5f5;
-      --muted: #8a8a8a;
-      --accent: #ffffff;
-      --accent-text: #080808;
+      --bg: #050506;
+      --surface: rgba(18, 18, 21, 0.78);
+      --surface-solid: #121215;
+      --surface-elevated: #19191e;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text: #f5f5f7;
+      --muted: #8e8e93;
+      --subtle: #5a5a60;
+      --white: #ffffff;
+      --black: #050506;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.08), transparent 48%),
+        var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
-      padding: 20px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 0 18px 88px;
+      letter-spacing: -0.01em;
     }
-    .container { max-width: 780px; margin: 0 auto; }
-    header {
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(5, 5, 6, 0.72);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -18px 36px;
+      padding: 14px 18px;
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      gap: 12px;
     }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.22em; }
-    .badge {
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--white);
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .serial-pill {
       border: 1px solid var(--border);
       padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      font-variant-numeric: tabular-nums;
     }
-    .hero { margin-bottom: 28px; }
-    .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .hero p { color: var(--muted); font-size: 14px; max-width: 620px; }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 8px 44px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .step-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .step-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .control-row {
       margin-bottom: 20px;
     }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 11px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+
+    .control-row:last-child {
+      margin-bottom: 0;
     }
 
-    .panel { display: none; background: var(--surface); border: 1px solid var(--border); padding: 20px; }
-    .panel.active { display: block; }
-    .panel-title { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
-    .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 600px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, textarea, select {
-      width: 100%;
-      background: var(--bg);
+    .control-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .seg-group {
+        grid-template-columns: 1fr;
+      }
+      .step-block {
+        padding: 18px;
+        border-radius: 20px;
+      }
+    }
+
+    .seg-btn {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .seg-btn.active {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+    }
+
+    .seg-name {
+      display: block;
       font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .seg-desc {
+      display: block;
+      font-size: 12px;
+      opacity: 0.68;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .tier-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tier-card.selected {
+      border-color: var(--white);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 18, 21, 0.95) 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .tier-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tier-card.selected .tier-tag {
+      color: var(--white);
+    }
+
+    .tier-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tier-price {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-dp {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .tier-list li {
+      font-size: 13px;
+      color: #d1d1d6;
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .tier-list li span:first-child {
+      color: var(--muted);
+    }
+
+    .tier-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tier-card.selected .tier-cta {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .deal-sheet {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .deal-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .deal-code {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .deal-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .input-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .input-inline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: #666; }
-    textarea { min-height: 84px; resize: vertical; }
 
-    .out-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 14px;
-      margin-top: 6px;
+    input:focus {
+      border-color: var(--white);
     }
-    .out-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .out-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
 
-    .btn {
-      background: var(--accent);
-      color: var(--accent-text);
+    .summary-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e5e5ea;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--black);
       border: none;
-      padding: 11px 16px;
+      border-radius: 999px;
+      padding: 12px 20px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-ghost {
+
+    .btn-secondary {
       background: transparent;
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      margin-right: 6px;
-      margin-bottom: 6px;
     }
-    .btn-ghost.active { border-color: var(--accent); background: #1f1f1f; }
 
-    pre {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 14px;
+    .feedback {
       font-size: 12px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin-top: 12px;
-      color: #d4d4d4;
+      color: var(--text);
+      opacity: 0.85;
     }
-    .status-msg { font-size: 12px; color: #a3e635; margin-left: 10px; }
-    .portal-box { border: 1px solid #333; background: var(--bg); padding: 18px; margin-top: 12px; }
-    .portal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
-    .list-item { font-size: 13px; padding: 8px 0; border-bottom: 1px solid #191919; display: flex; justify-content: space-between; }
+
+    .waitlist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .waitlist-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .waitlist-form {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="nav-wrap">
+    <div class="nav-inner">
       <div class="brand">VEX</div>
-      <div class="badge">BATCH 01 · 25 SLOTS</div>
-    </header>
-
-    <section class="hero">
-      <h1>Kendali penuh atas tarif, ruang lingkup, dan wibawa proyek.</h1>
-      <p>Hitung batas harga anti-boncos, kunci aturan revisi sebelum mulai, dan tampilkan status proyek yang rapi untuk klien.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="rate">01 · RATE</button>
-      <button class="tab-btn" data-tab="scope">02 · SCOPE</button>
-      <button class="tab-btn" data-tab="portal">03 · PORTAL</button>
-      <button class="tab-btn" data-tab="waitlist">04 · WAITLIST</button>
-    </div>
-
-    <div id="rate" class="panel active">
-      <div class="panel-title">Rate Engine</div>
-      <div class="panel-sub">Hitung harga proyek berdasarkan target bulanan, jam kerja, dan biaya operasional.</div>
-      <div class="grid-2">
-        <div>
-          <label>Target Penghasilan Bulanan (Rp)</label>
-          <input type="number" id="targetIncome" value="15000000" />
-        </div>
-        <div>
-          <label>Kapasitas Jam Kerja Produktif / Bulan</label>
-          <input type="number" id="monthlyHours" value="120" />
-        </div>
-        <div>
-          <label>Estimasi Jam Kerja Proyek Ini</label>
-          <input type="number" id="projectHours" value="25" />
-        </div>
-        <div>
-          <label>Biaya Tools / Operasional Proyek (Rp)</label>
-          <input type="number" id="projectCost" value="500000" />
-        </div>
+      <div class="nav-meta">
+        <span>DEAL ARCHITECT</span>
+        <span class="serial-pill" id="topSerial">VEX-2026-001</span>
       </div>
-      <div class="grid-3">
-        <div class="out-card">
-          <div class="out-label">Minimum (Anti-Rugi)</div>
-          <div class="out-val" id="outMin">Rp 0</div>
-        </div>
-        <div class="out-card">
-          <div class="out-label">Standar (+20% Buffer)</div>
-          <div class="out-val" id="outStd">Rp 0</div>
-        </div>
-        <div class="out-card">
-          <div class="out-label">Prioritas (+50%)</div>
-          <div class="out-val" id="outPri">Rp 0</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="scope" class="panel">
-      <div class="panel-title">Scope Lock</div>
-      <div class="panel-sub">Kunci batasan kerja dan biaya tambahan sebelum proyek berjalan.</div>
-      <div class="grid-2">
-        <div>
-          <label>Nama Proyek / Klien</label>
-          <input type="text" id="scopeProject" value="Redesign Landing Page — Klien A" />
-        </div>
-        <div>
-          <label>Biaya per Revisi Tambahan (Rp)</label>
-          <input type="number" id="extraRevisionFee" value="350000" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>Termasuk dalam Ruang Lingkup (1 baris = 1 poin)</label>
-          <textarea id="scopeIncluded">Desain desktop & mobile (hingga 5 bagian)
-1x putaran revisi minor sesuai brief awal
-Serah terima file siap pakai</textarea>
-        </div>
-        <div>
-          <label>Di Luar Ruang Lingkup (1 baris = 1 poin)</label>
-          <textarea id="scopeExcluded">Penulisan copywriting dari nol
-Integrasi sistem pihak ketiga kompleks
-Perubahan arah desain setelah disetujui</textarea>
-        </div>
-      </div>
-      <button class="btn" id="copyScopeBtn">Salin Ringkasan Kesepakatan</button>
-      <span class="status-msg" id="copyStatus"></span>
-      <pre id="scopeOutput"></pre>
-    </div>
-
-    <div id="portal" class="panel">
-      <div class="panel-title">Client Portal Preview</div>
-      <div class="panel-sub">Tampilan status proyek ringkas untuk dibagikan ke klien.</div>
-      <div class="grid-2">
-        <div>
-          <label>Nama Proyek</label>
-          <input type="text" id="portalTitle" value="Sistem Identitas & Kit Klien" />
-        </div>
-        <div>
-          <label>Status Pembayaran</label>
-          <select id="portalPayment">
-            <option value="DP 50% Diterima">DP 50% Diterima</option>
-            <option value="Lunas 100%">Lunas 100%</option>
-            <option value="Menunggu DP">Menunggu DP</option>
-          </select>
-        </div>
-      </div>
-      <label>Ubah Tahap Aktif</label>
-      <div id="stageButtons">
-        <button class="btn-ghost active" data-stage="Brief & Kunci Scope">Brief & Kunci Scope</button>
-        <button class="btn-ghost" data-stage="Eksekusi Utama">Eksekusi Utama</button>
-        <button class="btn-ghost" data-stage="Review Klien">Review Klien</button>
-        <button class="btn-ghost" data-stage="Selesai">Selesai</button>
-      </div>
-
-      <div class="portal-box">
-        <div class="portal-head">
-          <div>
-            <div style="font-size:11px;color:var(--muted);letter-spacing:0.1em;">VEX CLIENT VIEW</div>
-            <div style="font-size:18px;font-weight:700;" id="pViewTitle">Sistem Identitas & Kit Klien</div>
-          </div>
-          <div class="badge" id="pViewStage">Brief & Kunci Scope</div>
-        </div>
-        <div class="list-item"><span>Pembayaran</span><strong id="pViewPay">DP 50% Diterima</strong></div>
-        <div class="list-item"><span>Aturan Revisi</span><span>Sesuai kesepakatan Scope Lock</span></div>
-        <div class="list-item"><span>Permintaan Tambahan</span><span>Dihitung terpisah sebagai add-on</span></div>
-      </div>
-    </div>
-
-    <div id="waitlist" class="panel">
-      <div class="panel-title">Antrean Batch 01</div>
-      <div class="panel-sub">Akses awal dibuka bertahap. Daftarkan kontak untuk masuk urutan pertama.</div>
-      <form id="waitlistForm">
-        <label>Nama / Brand</label>
-        <input type="text" id="wlName" placeholder="Contoh: Studio Raka" required />
-        <label>WhatsApp atau Email</label>
-        <input type="text" id="wlContact" placeholder="08xxxxxxxxxx atau nama@email.com" required />
-        <button type="submit" class="btn">Masuk Daftar Tunggu</button>
-      </form>
-      <div id="wlResult" style="margin-top:14px;font-size:13px;color:#d4d4d4;"></div>
     </div>
   </div>
 
-  <script>
-    const fmt = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+  <div class="container">
+    <section class="hero">
+      <div class="eyebrow">Precision Client Protocol</div>
+      <h1>Tentukan nilai. Kunci ruang lingkup. Tutup kesepakatan.</h1>
+      <p>Tanpa hitung jam yang memicu tawar-menawar. Pilih konteks proyek, bandingkan tiga paket terstruktur, dan keluarkan lembar kesepakatan resmi dalam hitungan detik.</p>
+    </section>
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+    <section class="step-block">
+      <div class="step-header">
+        <span class="step-title">01 · Kalibrasi Konteks</span>
+        <span class="step-sub">Ketuk satu opsi per baris</span>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Skala Klien & Dampak Bisnis</span>
+        <div class="seg-group" id="scaleGroup">
+          <button type="button" class="seg-btn" data-val="personal" data-mult="0.85">
+            <span class="seg-name">Personal / Creator</span>
+            <span class="seg-desc">Fokus identitas & peluncuran cepat</span>
+          </button>
+          <button type="button" class="seg-btn active" data-val="brand" data-mult="1">
+            <span class="seg-name">Startup / Brand</span>
+            <span class="seg-desc">Berpengaruh langsung ke konversi & citra</span>
+          </button>
+          <button type="button" class="seg-btn" data-val="enterprise" data-mult="1.45">
+            <span class="seg-name">Enterprise</span>
+            <span class="seg-desc">Banyak pemangku kepentingan & standar ketat</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Kompleksitas Hasil Akhir</span>
+        <div class="seg-group" id="scopeGroup">
+          <button type="button" class="seg-btn" data-val="visual" data-base="3500000">
+            <span class="seg-name">Desain Visual</span>
+            <span class="seg-desc">Sistem visual & aset siap pakai</span>
+          </button>
+          <button type="button" class="seg-btn active" data-val="web" data-base="6500000">
+            <span class="seg-name">Desain + Web Siap Tayang</span>
+            <span class="seg-desc">Halaman responsif berstandar presentasi</span>
+          </button>
+          <button type="button" class="seg-btn" data-val="system" data-base="11000000">
+            <span class="seg-name">Sistem & Alur Lengkap</span>
+            <span class="seg-desc">Arsitektur menyeluruh & dokumentasi</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <span class="control-label">Tingkat Urgensi Tenggat</span>
+        <div class="seg-group" id="urgencyGroup">
+          <button type="button" class="seg-btn active" data-val="standard" data-urg="1" data-lead="14–21 Hari">
+            <span class="seg-name">Standar</span>
+            <span class="seg-desc">Jadwal normal terukur</span>
+          </button>
+          <button type="button" class="seg-btn" data-val="express" data-urg="1.25" data-lead="7 Hari">
+            <span class="seg-name">Ekspres</span>
+            <span class="seg-desc">Prioritas antrean dipercepat</span>
+          </button>
+          <button type="button" class="seg-btn" data-val="rush" data-urg="1.5" data-lead="48–72 Jam">
+            <span class="seg-name">Darurat</span>
+            <span class="seg-desc">Menggeser slot jadwal aktif</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-header" style="padding: 6px 4px 12px;">
+      <span class="step-title">02 · Pilih Paket Penawaran</span>
+      <span class="step-sub">Otomatis dikalibrasi dari pilihan di atas</span>
+    </section>
+
+    <section class="tiers-grid" id="tiersGrid"></section>
+
+    <section class="deal-sheet" id="dealSheet">
+      <div class="deal-top">
+        <div>
+          <div class="deal-code" id="sheetCode">PROTOCOL · VEX-2026-001</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 2px;">Hard-Lock Deal Sheet</div>
+        </div>
+        <div class="deal-status" id="sheetStatus">SIAP DIKUNCI · MENUNGGU DP</div>
+      </div>
+
+      <div class="input-inline">
+        <div>
+          <label class="control-label" for="clientName">Nama Klien / Brand</label>
+          <input type="text" id="clientName" placeholder="Contoh: Studio Karsa" />
+        </div>
+        <div>
+          <label class="control-label" for="projectTitle">Judul Proyek</label>
+          <input type="text" id="projectTitle" placeholder="Contoh: Flagship Landing & Brand System" />
+        </div>
+      </div>
+
+      <div class="summary-box" id="dealSummary"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" id="copyDealBtn">Salin Kesepakatan</button>
+        <button type="button" class="btn-secondary" id="newSerialBtn">Terbitkan Nomor Seri Baru</button>
+        <span class="feedback" id="copyFeedback"></span>
+      </div>
+    </section>
+
+    <section class="waitlist-card">
+      <div class="step-title" style="margin-bottom: 6px;">03 · Akses Batch Berikutnya</div>
+      <p style="font-size: 13px; color: var(--muted);">Kunci posisi untuk pembaruan rilis live client link & pembayaran terintegrasi.</p>
+      <form class="waitlist-form" id="waitlistForm">
+        <input type="text" id="wlBrand" placeholder="Nama Studio / Brand" required />
+        <input type="text" id="wlEmail" placeholder="Email atau WhatsApp" required />
+        <button type="submit" class="btn-primary">Masuk Antrean</button>
+      </form>
+      <div class="feedback" id="wlFeedback" style="margin-top: 10px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const roundTo50k = (num) => Math.round(num / 50000) * 50000;
+    const fmtIDR = (num) => "Rp " + Math.round(num).toLocaleString("id-ID");
+
+    const state = {
+      scaleMult: 1,
+      scaleLabel: "Startup / Brand",
+      basePrice: 6500000,
+      scopeLabel: "Desain + Web Siap Tayang",
+      urgMult: 1,
+      urgencyLabel: "Standar",
+      leadTime: "14–21 Hari",
+      selectedTier: "pro",
+      serial: "VEX-2026-001",
+      clientName: "",
+      projectTitle: ""
+    };
+
+    function bindGroup(groupId, onSelect) {
+      const buttons = document.querySelectorAll(`#${groupId} .seg-btn`);
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          onSelect(btn);
+          renderAll();
+        });
       });
+    }
+
+    bindGroup("scaleGroup", (btn) => {
+      state.scaleMult = Number(btn.dataset.mult);
+      state.scaleLabel = btn.querySelector(".seg-name").textContent;
     });
 
-    const rateIds = ["targetIncome", "monthlyHours", "projectHours", "projectCost"];
-    function calcRate() {
-      const target = Math.max(0, Number(document.getElementById("targetIncome").value) || 0);
-      const mHours = Math.max(1, Number(document.getElementById("monthlyHours").value) || 1);
-      const pHours = Math.max(0, Number(document.getElementById("projectHours").value) || 0);
-      const cost = Math.max(0, Number(document.getElementById("projectCost").value) || 0);
+    bindGroup("scopeGroup", (btn) => {
+      state.basePrice = Number(btn.dataset.base);
+      state.scopeLabel = btn.querySelector(".seg-name").textContent;
+    });
 
-      const minPrice = (target / mHours) * pHours + cost;
-      const stdPrice = minPrice * 1.2;
-      const priPrice = stdPrice * 1.25;
+    bindGroup("urgencyGroup", (btn) => {
+      state.urgMult = Number(btn.dataset.urg);
+      state.leadTime = btn.dataset.lead;
+      state.urgencyLabel = btn.querySelector(".seg-name").textContent;
+    });
 
-      document.getElementById("outMin").textContent = fmt(minPrice);
-      document.getElementById("outStd").textContent = fmt(stdPrice);
-      document.getElementById("outPri").textContent = fmt(priPrice);
-      saveState();
+    function getTiers() {
+      const core = roundTo50k(state.basePrice * state.scaleMult * state.urgMult);
+      const pro = roundTo50k(core * 1.45);
+      const black = roundTo50k(core * 2.15);
+
+      return [
+        {
+          id: "core",
+          tag: "ESSENTIAL",
+          name: "Core",
+          price: core,
+          revisions: "1x Putaran Minor",
+          addon: fmtIDR(roundTo50k(core * 0.12)) + " / permintaan",
+          support: "Serah terima standar"
+        },
+        {
+          id: "pro",
+          tag: "RECOMMENDED",
+          name: "Pro",
+          price: pro,
+          revisions: "2x Putaran Terstruktur",
+          addon: fmtIDR(roundTo50k(core * 0.1)) + " / permintaan",
+          support: "Penyelarasan prioritas"
+        },
+        {
+          id: "black",
+          tag: "BLACK TIER",
+          name: "Black",
+          price: black,
+          revisions: "Prioritas Harian",
+          addon: "Termasuk penyesuaian arah",
+          support: "Pendampingan peluncuran"
+        }
+      ];
     }
-    rateIds.forEach((id) => document.getElementById(id).addEventListener("input", calcRate));
 
-    const scopeIds = ["scopeProject", "extraRevisionFee", "scopeIncluded", "scopeExcluded"];
-    function renderScope() {
-      const proj = document.getElementById("scopeProject").value.trim() || "Proyek";
-      const fee = fmt(document.getElementById("extraRevisionFee").value);
-      const inc = document.getElementById("scopeIncluded").value.split("\n").map((s) => s.trim()).filter(Boolean);
-      const exc = document.getElementById("scopeExcluded").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    function renderTiers(tiers) {
+      const grid = document.getElementById("tiersGrid");
+      grid.innerHTML = tiers.map((t) => {
+        const isSelected = state.selectedTier === t.id;
+        const dp = roundTo50k(t.price * 0.5);
+        return `
+          <article class="tier-card ${isSelected ? "selected" : ""}" data-tier="${t.id}">
+            <div>
+              <div class="tier-tag">${t.tag}</div>
+              <div class="tier-name">${t.name}</div>
+              <div class="tier-price">${fmtIDR(t.price)}</div>
+              <div class="tier-dp">Aktivasi awal (DP 50%): ${fmtIDR(dp)}</div>
+              <ul class="tier-list">
+                <li><span>Estimasi Waktu</span><strong>${state.leadTime}</strong></li>
+                <li><span>Revisi</span><strong>${t.revisions}</strong></li>
+                <li><span>Perubahan Scope</span><strong>${t.addon}</strong></li>
+                <li><span>Dukungan</span><strong>${t.support}</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="tier-cta">${isSelected ? "Paket Dipilih" : "Pilih " + t.name}</button>
+          </article>
+        `;
+      }).join("");
 
-      const text = [
-        `KESPAKATAN RUANG LINGKUP — ${proj}`,
-        ``,
-        `TERMASUK:`,
-        ...(inc.length ? inc.map((i) => `- ${i}`) : ["- Sesuai brief disepakati"]),
-        ``,
-        `DI LUAR RUANG LINGKUP:`,
-        ...(exc.length ? exc.map((e) => `- ${e}`) : ["- Permintaan di luar poin di atas"]),
-        ``,
-        `BIAYA REVISI TAMBAHAN: ${fee} / permintaan`
+      grid.querySelectorAll(".tier-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.selectedTier = card.dataset.tier;
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      const tiers = getTiers();
+      const active = tiers.find((t) => t.id === state.selectedTier) || tiers[1];
+      const dp = roundTo50k(active.price * 0.5);
+      const client = state.clientName.trim() || "Klien";
+      const project = state.projectTitle.trim() || state.scopeLabel;
+
+      document.getElementById("topSerial").textContent = state.serial;
+      document.getElementById("sheetCode").textContent = `PROTOCOL · ${state.serial}`;
+
+      renderTiers(tiers);
+
+      const summary = [
+        `KLIEN: ${client}`,
+        `PROYEK: ${project}`,
+        `KONFIGURASI: ${state.scopeLabel} · ${state.scaleLabel} · Jadwal ${state.leadTime} (${state.urgencyLabel})`,
+        `PAKET TERPILIH: ${active.name.toUpperCase()} — ${fmtIDR(active.price)}`,
+        `AKTIVASI KERJA: DP 50% sebesar ${fmtIDR(dp)} sebelum eksekusi dimulai`,
+        `ATURAN RUANG LINGKUP: ${active.revisions}. Perubahan di luar kesepakatan awal dicatat sebagai add-on (${active.addon}).`
       ].join("\n");
 
-      document.getElementById("scopeOutput").textContent = text;
-      saveState();
+      document.getElementById("dealSummary").textContent = summary;
     }
-    scopeIds.forEach((id) => document.getElementById(id).addEventListener("input", renderScope));
 
-    document.getElementById("copyScopeBtn").addEventListener("click", () => {
-      const txt = document.getElementById("scopeOutput").textContent;
-      navigator.clipboard?.writeText(txt);
-      const st = document.getElementById("copyStatus");
-      st.textContent = "Tersalin.";
-      setTimeout(() => (st.textContent = ""), 2000);
+    document.getElementById("clientName").addEventListener("input", (e) => {
+      state.clientName = e.target.value;
+      renderAll();
     });
 
-    let currentStage = "Brief & Kunci Scope";
-    document.querySelectorAll("#stageButtons .btn-ghost").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#stageButtons .btn-ghost").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentStage = btn.dataset.stage;
-        renderPortal();
-      });
+    document.getElementById("projectTitle").addEventListener("input", (e) => {
+      state.projectTitle = e.target.value;
+      renderAll();
     });
 
-    function renderPortal() {
-      document.getElementById("pViewTitle").textContent = document.getElementById("portalTitle").value || "Proyek";
-      document.getElementById("pViewPay").textContent = document.getElementById("portalPayment").value;
-      document.getElementById("pViewStage").textContent = currentStage;
-      saveState();
-    }
-    document.getElementById("portalTitle").addEventListener("input", renderPortal);
-    document.getElementById("portalPayment").addEventListener("change", renderPortal);
+    document.getElementById("newSerialBtn").addEventListener("click", () => {
+      const rand = Math.floor(100 + Math.random() * 899);
+      state.serial = `VEX-2026-${rand}`;
+      renderAll();
+    });
+
+    document.getElementById("copyDealBtn").addEventListener("click", async () => {
+      const text = `${document.getElementById("sheetCode").textContent}\n${document.getElementById("dealSummary").textContent}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyFeedback").textContent = "Ringkasan kesepakatan tersalin.";
+      } catch (_) {
+        document.getElementById("copyFeedback").textContent = "Pilih teks di atas lalu salin manual.";
+      }
+      setTimeout(() => {
+        document.getElementById("copyFeedback").textContent = "";
+      }, 2500);
+    });
 
     document.getElementById("waitlistForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("wlName").value.trim();
-      const contact = document.getElementById("wlContact").value.trim();
-      const list = JSON.parse(localStorage.getItem("vex_waitlist") || "[]");
-      list.push({ name, contact, at: new Date().toISOString() });
-      localStorage.setItem("vex_waitlist", JSON.stringify(list));
-      document.getElementById("wlResult").textContent = `Tercatat di urutan #${list.length} untuk Batch 01 (${name}).`;
+      const brand = document.getElementById("wlBrand").value.trim();
+      const contact = document.getElementById("wlEmail").value.trim();
+      const list = JSON.parse(localStorage.getItem("vex_da_waitlist") || "[]");
+      list.push({ brand, contact, serial: state.serial, time: new Date().toISOString() });
+      localStorage.setItem("vex_da_waitlist", JSON.stringify(list));
+      document.getElementById("wlFeedback").textContent = `Tercatat di urutan #${list.length} untuk ${brand}.`;
       e.target.reset();
     });
 
-    function saveState() {
-      const data = {
-        targetIncome: document.getElementById("targetIncome").value,
-        monthlyHours: document.getElementById("monthlyHours").value,
-        projectHours: document.getElementById("projectHours").value,
-        projectCost: document.getElementById("projectCost").value,
-        scopeProject: document.getElementById("scopeProject").value,
-        extraRevisionFee: document.getElementById("extraRevisionFee").value,
-        scopeIncluded: document.getElementById("scopeIncluded").value,
-        scopeExcluded: document.getElementById("scopeExcluded").value,
-        portalTitle: document.getElementById("portalTitle").value,
-        portalPayment: document.getElementById("portalPayment").value,
-        currentStage
-      };
-      localStorage.setItem("vex_state_v1", JSON.stringify(data));
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem("vex_state_v1");
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        Object.keys(d).forEach((k) => {
-          if (k === "currentStage") {
-            currentStage = d[k];
-            document.querySelectorAll("#stageButtons .btn-ghost").forEach((b) => {
-              b.classList.toggle("active", b.dataset.stage === currentStage);
-            });
-          } else if (document.getElementById(k)) {
-            document.getElementById(k).value = d[k];
-          }
-        });
-      } catch (_) {}
-    }
-
-    loadState();
-    calcRate();
-    renderScope();
-    renderPortal();
+    renderAll();
   </script>
 </body>
 </html>
