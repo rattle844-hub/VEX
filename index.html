@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,6 @@
       --bg: #050506;
       --surface: rgba(18, 18, 21, 0.78);
       --surface-solid: #121215;
-      --surface-elevated: #19191e;
       --border: rgba(255, 255, 255, 0.1);
       --border-strong: rgba(255, 255, 255, 0.28);
       --text: #f5f5f7;
@@ -60,7 +59,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -73,7 +72,7 @@
     .nav-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 11px;
       color: var(--muted);
       letter-spacing: 0.08em;
@@ -89,6 +88,30 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--black);
+    }
+
     .container {
       max-width: 920px;
       margin: 0 auto;
@@ -97,7 +120,7 @@
     .hero {
       text-align: center;
       padding: 28px 8px 44px;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
@@ -188,6 +211,9 @@
         padding: 18px;
         border-radius: 20px;
       }
+      .nav-label-hide {
+        display: none;
+      }
     }
 
     .seg-btn {
@@ -249,7 +275,6 @@
       justify-content: space-between;
       cursor: pointer;
       transition: all 0.2s ease;
-      position: relative;
     }
 
     .tier-card:hover {
@@ -476,83 +501,87 @@
     <div class="nav-inner">
       <div class="brand">VEX</div>
       <div class="nav-meta">
-        <span>DEAL ARCHITECT</span>
+        <span class="nav-label-hide">DEAL ARCHITECT</span>
         <span class="serial-pill" id="topSerial">VEX-2026-001</span>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="container">
     <section class="hero">
-      <div class="eyebrow">Precision Client Protocol</div>
-      <h1>Tentukan nilai. Kunci ruang lingkup. Tutup kesepakatan.</h1>
-      <p>Tanpa hitung jam yang memicu tawar-menawar. Pilih konteks proyek, bandingkan tiga paket terstruktur, dan keluarkan lembar kesepakatan resmi dalam hitungan detik.</p>
+      <div class="eyebrow" id="tEyebrow">Precision Client Protocol</div>
+      <h1 id="tHeroTitle">Price the value. Lock the scope. Close the deal.</h1>
+      <p id="tHeroSub">Eliminate hourly haggling. Calibrate project context, present three structured tiers, and issue a binding deal sheet in seconds.</p>
     </section>
 
     <section class="step-block">
       <div class="step-header">
-        <span class="step-title">01 · Kalibrasi Konteks</span>
-        <span class="step-sub">Ketuk satu opsi per baris</span>
+        <span class="step-title" id="tStep1">01 · Context Calibration</span>
+        <span class="step-sub" id="tStep1Sub">Select one option per row</span>
       </div>
 
       <div class="control-row">
-        <span class="control-label">Skala Klien & Dampak Bisnis</span>
+        <span class="control-label" id="tScaleLabel">Client Scale & Business Impact</span>
         <div class="seg-group" id="scaleGroup">
-          <button type="button" class="seg-btn" data-val="personal" data-mult="0.85">
-            <span class="seg-name">Personal / Creator</span>
-            <span class="seg-desc">Fokus identitas & peluncuran cepat</span>
+          <button type="button" class="seg-btn" data-idx="0" data-mult="0.85">
+            <span class="seg-name" id="sName0">Personal / Creator</span>
+            <span class="seg-desc" id="sDesc0">Fast launch & identity clarity</span>
           </button>
-          <button type="button" class="seg-btn active" data-val="brand" data-mult="1">
-            <span class="seg-name">Startup / Brand</span>
-            <span class="seg-desc">Berpengaruh langsung ke konversi & citra</span>
+          <button type="button" class="seg-btn active" data-idx="1" data-mult="1">
+            <span class="seg-name" id="sName1">Startup / Brand</span>
+            <span class="seg-desc" id="sDesc1">Direct impact on conversion & positioning</span>
           </button>
-          <button type="button" class="seg-btn" data-val="enterprise" data-mult="1.45">
-            <span class="seg-name">Enterprise</span>
-            <span class="seg-desc">Banyak pemangku kepentingan & standar ketat</span>
+          <button type="button" class="seg-btn" data-idx="2" data-mult="1.45">
+            <span class="seg-name" id="sName2">Enterprise</span>
+            <span class="seg-desc" id="sDesc2">Multi-stakeholder & strict governance</span>
           </button>
         </div>
       </div>
 
       <div class="control-row">
-        <span class="control-label">Kompleksitas Hasil Akhir</span>
+        <span class="control-label" id="tScopeLabel">Deliverable Architecture</span>
         <div class="seg-group" id="scopeGroup">
-          <button type="button" class="seg-btn" data-val="visual" data-base="3500000">
-            <span class="seg-name">Desain Visual</span>
-            <span class="seg-desc">Sistem visual & aset siap pakai</span>
+          <button type="button" class="seg-btn" data-idx="0" data-usd="1400" data-idr="3500000">
+            <span class="seg-name" id="dName0">Visual Identity</span>
+            <span class="seg-desc" id="dDesc0">Brand system & production-ready assets</span>
           </button>
-          <button type="button" class="seg-btn active" data-val="web" data-base="6500000">
-            <span class="seg-name">Desain + Web Siap Tayang</span>
-            <span class="seg-desc">Halaman responsif berstandar presentasi</span>
+          <button type="button" class="seg-btn active" data-idx="1" data-usd="2600" data-idr="6500000">
+            <span class="seg-name" id="dName1">Design + Flagship Web</span>
+            <span class="seg-desc" id="dDesc1">Responsive web built to convert</span>
           </button>
-          <button type="button" class="seg-btn" data-val="system" data-base="11000000">
-            <span class="seg-name">Sistem & Alur Lengkap</span>
-            <span class="seg-desc">Arsitektur menyeluruh & dokumentasi</span>
+          <button type="button" class="seg-btn" data-idx="2" data-usd="4500" data-idr="11000000">
+            <span class="seg-name" id="dName2">Full Product System</span>
+            <span class="seg-desc" id="dDesc2">End-to-end architecture & handoff</span>
           </button>
         </div>
       </div>
 
       <div class="control-row">
-        <span class="control-label">Tingkat Urgensi Tenggat</span>
+        <span class="control-label" id="tUrgencyLabel">Turnaround Priority</span>
         <div class="seg-group" id="urgencyGroup">
-          <button type="button" class="seg-btn active" data-val="standard" data-urg="1" data-lead="14–21 Hari">
-            <span class="seg-name">Standar</span>
-            <span class="seg-desc">Jadwal normal terukur</span>
+          <button type="button" class="seg-btn active" data-idx="0" data-urg="1">
+            <span class="seg-name" id="uName0">Standard</span>
+            <span class="seg-desc" id="uDesc0">Measured production schedule</span>
           </button>
-          <button type="button" class="seg-btn" data-val="express" data-urg="1.25" data-lead="7 Hari">
-            <span class="seg-name">Ekspres</span>
-            <span class="seg-desc">Prioritas antrean dipercepat</span>
+          <button type="button" class="seg-btn" data-idx="1" data-urg="1.25">
+            <span class="seg-name" id="uName1">Express</span>
+            <span class="seg-desc" id="uDesc1">Priority queue acceleration</span>
           </button>
-          <button type="button" class="seg-btn" data-val="rush" data-urg="1.5" data-lead="48–72 Jam">
-            <span class="seg-name">Darurat</span>
-            <span class="seg-desc">Menggeser slot jadwal aktif</span>
+          <button type="button" class="seg-btn" data-idx="2" data-urg="1.5">
+            <span class="seg-name" id="uName2">Rush</span>
+            <span class="seg-desc" id="uDesc2">Displaces active studio slots</span>
           </button>
         </div>
       </div>
     </section>
 
     <section class="step-header" style="padding: 6px 4px 12px;">
-      <span class="step-title">02 · Pilih Paket Penawaran</span>
-      <span class="step-sub">Otomatis dikalibrasi dari pilihan di atas</span>
+      <span class="step-title" id="tStep2">02 · Structured Proposals</span>
+      <span class="step-sub" id="tStep2Sub">Auto-calibrated from context above</span>
     </section>
 
     <section class="tiers-grid" id="tiersGrid"></section>
@@ -561,60 +590,189 @@
       <div class="deal-top">
         <div>
           <div class="deal-code" id="sheetCode">PROTOCOL · VEX-2026-001</div>
-          <div style="font-size: 18px; font-weight: 700; margin-top: 2px;">Hard-Lock Deal Sheet</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 2px;" id="tSheetTitle">Hard-Lock Deal Sheet</div>
         </div>
-        <div class="deal-status" id="sheetStatus">SIAP DIKUNCI · MENUNGGU DP</div>
+        <div class="deal-status" id="sheetStatus">READY TO LOCK · DEPOSIT PENDING</div>
       </div>
 
       <div class="input-inline">
         <div>
-          <label class="control-label" for="clientName">Nama Klien / Brand</label>
-          <input type="text" id="clientName" placeholder="Contoh: Studio Karsa" />
+          <label class="control-label" for="clientName" id="tClientLabel">Client / Brand Name</label>
+          <input type="text" id="clientName" placeholder="e.g. Acme Labs" />
         </div>
         <div>
-          <label class="control-label" for="projectTitle">Judul Proyek</label>
-          <input type="text" id="projectTitle" placeholder="Contoh: Flagship Landing & Brand System" />
+          <label class="control-label" for="projectTitle" id="tProjectLabel">Engagement Title</label>
+          <input type="text" id="projectTitle" placeholder="e.g. Flagship Web & Design System" />
         </div>
       </div>
 
       <div class="summary-box" id="dealSummary"></div>
 
       <div class="actions-row">
-        <button type="button" class="btn-primary" id="copyDealBtn">Salin Kesepakatan</button>
-        <button type="button" class="btn-secondary" id="newSerialBtn">Terbitkan Nomor Seri Baru</button>
+        <button type="button" class="btn-primary" id="copyDealBtn">Copy Deal Sheet</button>
+        <button type="button" class="btn-secondary" id="newSerialBtn">Issue New Serial</button>
         <span class="feedback" id="copyFeedback"></span>
       </div>
     </section>
 
     <section class="waitlist-card">
-      <div class="step-title" style="margin-bottom: 6px;">03 · Akses Batch Berikutnya</div>
-      <p style="font-size: 13px; color: var(--muted);">Kunci posisi untuk pembaruan rilis live client link & pembayaran terintegrasi.</p>
+      <div class="step-title" style="margin-bottom: 6px;" id="tStep3">03 · Early Batch Access</div>
+      <p style="font-size: 13px; color: var(--muted);" id="tStep3Sub">Reserve priority access for live client sign-off links & integrated invoicing.</p>
       <form class="waitlist-form" id="waitlistForm">
-        <input type="text" id="wlBrand" placeholder="Nama Studio / Brand" required />
-        <input type="text" id="wlEmail" placeholder="Email atau WhatsApp" required />
-        <button type="submit" class="btn-primary">Masuk Antrean</button>
+        <input type="text" id="wlBrand" placeholder="Studio / Brand Name" required />
+        <input type="text" id="wlEmail" placeholder="Work Email" required />
+        <button type="submit" class="btn-primary" id="tWlBtn">Join Waitlist</button>
       </form>
       <div class="feedback" id="wlFeedback" style="margin-top: 10px;"></div>
     </section>
   </div>
 
   <script>
-    const roundTo50k = (num) => Math.round(num / 50000) * 50000;
-    const fmtIDR = (num) => "Rp " + Math.round(num).toLocaleString("id-ID");
+    const roundUSD = (n) => Math.round(n / 50) * 50;
+    const roundIDR = (n) => Math.round(n / 50000) * 50000;
+    const fmtUSD = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const fmtIDR = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+
+    const i18n = {
+      en: {
+        eyebrow: "Precision Client Protocol",
+        heroTitle: "Price the value. Lock the scope. Close the deal.",
+        heroSub: "Eliminate hourly haggling. Calibrate project context, present three structured tiers, and issue a binding deal sheet in seconds.",
+        step1: "01 · Context Calibration",
+        step1Sub: "Select one option per row",
+        scaleLabel: "Client Scale & Business Impact",
+        scales: [
+          ["Personal / Creator", "Fast launch & identity clarity"],
+          ["Startup / Brand", "Direct impact on conversion & positioning"],
+          ["Enterprise", "Multi-stakeholder & strict governance"]
+        ],
+        scopeLabel: "Deliverable Architecture",
+        scopes: [
+          ["Visual Identity", "Brand system & production-ready assets"],
+          ["Design + Flagship Web", "Responsive web built to convert"],
+          ["Full Product System", "End-to-end architecture & handoff"]
+        ],
+        urgencyLabel: "Turnaround Priority",
+        urgencies: [
+          ["Standard", "Measured production schedule", "14–21 Days"],
+          ["Express", "Priority queue acceleration", "7 Days"],
+          ["Rush", "Displaces active studio slots", "48–72 Hours"]
+        ],
+        step2: "02 · Structured Proposals",
+        step2Sub: "Auto-calibrated from context above",
+        sheetTitle: "Hard-Lock Deal Sheet",
+        sheetStatus: "READY TO LOCK · DEPOSIT PENDING",
+        clientLabel: "Client / Brand Name",
+        clientPh: "e.g. Acme Labs",
+        projectLabel: "Engagement Title",
+        projectPh: "e.g. Flagship Web & Design System",
+        copyBtn: "Copy Deal Sheet",
+        serialBtn: "Issue New Serial",
+        copied: "Deal sheet copied to clipboard.",
+        copyFallback: "Select the text above to copy manually.",
+        step3: "03 · Early Batch Access",
+        step3Sub: "Reserve priority access for live client sign-off links & integrated invoicing.",
+        wlBrandPh: "Studio / Brand Name",
+        wlEmailPh: "Work Email",
+        wlBtn: "Join Waitlist",
+        wlJoined: (idx, b) => `Reserved position #${idx} for ${b}.`,
+        dpLine: (amt) => `Upfront activation (50% deposit): ${amt}`,
+        rows: ["Turnaround", "Revisions", "Change Orders", "Support"],
+        selectCta: (name) => `Select ${name}`,
+        selectedCta: "Selected Tier",
+        tiers: [
+          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1 Minor Round", addRate: 0.12, addText: (a) => `${a} / request`, sup: "Standard handoff" },
+          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2 Structured Rounds", addRate: 0.10, addText: (a) => `${a} / request`, sup: "Priority alignment" },
+          { id: "black", tag: "BLACK TIER", name: "Black", rev: "Daily Priority", addRate: 0, addText: () => "Direction pivots included", sup: "Dedicated launch support" }
+        ],
+        summary: (d) => [
+          `CLIENT: ${d.client}`,
+          `ENGAGEMENT: ${d.project}`,
+          `CONFIGURATION: ${d.scope} · ${d.scale} · ${d.lead} (${d.urgency})`,
+          `SELECTED TIER: ${d.tier.toUpperCase()} — ${d.price}`,
+          `ACTIVATION: 50% upfront deposit (${d.dp}) required to lock production slot`,
+          `SCOPE PROTOCOL: ${d.rev}. Out-of-scope requests are billed separately as change orders (${d.addon}).`
+        ].join("\n")
+      },
+      id: {
+        eyebrow: "Precision Client Protocol",
+        heroTitle: "Tentukan nilai. Kunci ruang lingkup. Tutup kesepakatan.",
+        heroSub: "Tanpa hitung jam yang memicu tawar-menawar. Pilih konteks proyek, bandingkan tiga paket terstruktur, dan keluarkan lembar kesepakatan resmi dalam hitungan detik.",
+        step1: "01 · Kalibrasi Konteks",
+        step1Sub: "Ketuk satu opsi per baris",
+        scaleLabel: "Skala Klien & Dampak Bisnis",
+        scales: [
+          ["Personal / Creator", "Fokus identitas & peluncuran cepat"],
+          ["Startup / Brand", "Berpengaruh langsung ke konversi & citra"],
+          ["Enterprise", "Banyak pemangku kepentingan & standar ketat"]
+        ],
+        scopeLabel: "Kompleksitas Hasil Akhir",
+        scopes: [
+          ["Desain Visual", "Sistem visual & aset siap pakai"],
+          ["Desain + Web Siap Tayang", "Halaman responsif berstandar presentasi"],
+          ["Sistem & Alur Lengkap", "Arsitektur menyeluruh & dokumentasi"]
+        ],
+        urgencyLabel: "Tingkat Urgensi Tenggat",
+        urgencies: [
+          ["Standar", "Jadwal normal terukur", "14–21 Hari"],
+          ["Ekspres", "Prioritas antrean dipercepat", "7 Hari"],
+          ["Darurat", "Menggeser slot jadwal aktif", "48–72 Jam"]
+        ],
+        step2: "02 · Pilih Paket Penawaran",
+        step2Sub: "Otomatis dikalibrasi dari pilihan di atas",
+        sheetTitle: "Hard-Lock Deal Sheet",
+        sheetStatus: "SIAP DIKUNCI · MENUNGGU DP",
+        clientLabel: "Nama Klien / Brand",
+        clientPh: "Contoh: Studio Karsa",
+        projectLabel: "Judul Proyek",
+        projectPh: "Contoh: Flagship Landing & Brand System",
+        copyBtn: "Salin Kesepakatan",
+        serialBtn: "Terbitkan Nomor Seri Baru",
+        copied: "Ringkasan kesepakatan tersalin.",
+        copyFallback: "Pilih teks di atas lalu salin manual.",
+        step3: "03 · Akses Batch Berikutnya",
+        step3Sub: "Kunci posisi untuk pembaruan rilis live client link & pembayaran terintegrasi.",
+        wlBrandPh: "Nama Studio / Brand",
+        wlEmailPh: "Email atau WhatsApp",
+        wlBtn: "Masuk Antrean",
+        wlJoined: (idx, b) => `Tercatat di urutan #${idx} untuk ${b}.`,
+        dpLine: (amt) => `Aktivasi awal (DP 50%): ${amt}`,
+        rows: ["Estimasi Waktu", "Revisi", "Perubahan Scope", "Dukungan"],
+        selectCta: (name) => `Pilih ${name}`,
+        selectedCta: "Paket Dipilih",
+        tiers: [
+          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1x Putaran Minor", addRate: 0.12, addText: (a) => `${a} / permintaan`, sup: "Serah terima standar" },
+          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2x Putaran Terstruktur", addRate: 0.10, addText: (a) => `${a} / permintaan`, sup: "Penyelarasan prioritas" },
+          { id: "black", tag: "BLACK TIER", name: "Black", rev: "Prioritas Harian", addRate: 0, addText: () => "Termasuk penyesuaian arah", sup: "Pendampingan peluncuran" }
+        ],
+        summary: (d) => [
+          `KLIEN: ${d.client}`,
+          `PROYEK: ${d.project}`,
+          `KONFIGURASI: ${d.scope} · ${d.scale} · Jadwal ${d.lead} (${d.urgency})`,
+          `PAKET TERPILIH: ${d.tier.toUpperCase()} — ${d.price}`,
+          `AKTIVASI KERJA: DP 50% sebesar ${d.dp} sebelum eksekusi dimulai`,
+          `ATURAN RUANG LINGKUP: ${d.rev}. Perubahan di luar kesepakatan awal dicatat sebagai add-on (${d.addon}).`
+        ].join("\n")
+      }
+    };
 
     const state = {
+      lang: "en",
+      scaleIdx: 1,
       scaleMult: 1,
-      scaleLabel: "Startup / Brand",
-      basePrice: 6500000,
-      scopeLabel: "Desain + Web Siap Tayang",
+      scopeIdx: 1,
+      baseUSD: 2600,
+      baseIDR: 6500000,
+      urgIdx: 0,
       urgMult: 1,
-      urgencyLabel: "Standar",
-      leadTime: "14–21 Hari",
       selectedTier: "pro",
       serial: "VEX-2026-001",
       clientName: "",
       projectTitle: ""
     };
+
+    const money = (usdVal, idrVal) =>
+      state.lang === "en" ? fmtUSD(roundUSD(usdVal)) : fmtIDR(roundIDR(idrVal));
 
     function bindGroup(groupId, onSelect) {
       const buttons = document.querySelectorAll(`#${groupId} .seg-btn`);
@@ -629,77 +787,112 @@
     }
 
     bindGroup("scaleGroup", (btn) => {
+      state.scaleIdx = Number(btn.dataset.idx);
       state.scaleMult = Number(btn.dataset.mult);
-      state.scaleLabel = btn.querySelector(".seg-name").textContent;
     });
 
     bindGroup("scopeGroup", (btn) => {
-      state.basePrice = Number(btn.dataset.base);
-      state.scopeLabel = btn.querySelector(".seg-name").textContent;
+      state.scopeIdx = Number(btn.dataset.idx);
+      state.baseUSD = Number(btn.dataset.usd);
+      state.baseIDR = Number(btn.dataset.idr);
     });
 
     bindGroup("urgencyGroup", (btn) => {
+      state.urgIdx = Number(btn.dataset.idx);
       state.urgMult = Number(btn.dataset.urg);
-      state.leadTime = btn.dataset.lead;
-      state.urgencyLabel = btn.querySelector(".seg-name").textContent;
     });
 
-    function getTiers() {
-      const core = roundTo50k(state.basePrice * state.scaleMult * state.urgMult);
-      const pro = roundTo50k(core * 1.45);
-      const black = roundTo50k(core * 2.15);
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.lang = btn.dataset.lang;
+        document.documentElement.lang = state.lang;
+        renderAll();
+      });
+    });
 
-      return [
-        {
-          id: "core",
-          tag: "ESSENTIAL",
-          name: "Core",
-          price: core,
-          revisions: "1x Putaran Minor",
-          addon: fmtIDR(roundTo50k(core * 0.12)) + " / permintaan",
-          support: "Serah terima standar"
-        },
-        {
-          id: "pro",
-          tag: "RECOMMENDED",
-          name: "Pro",
-          price: pro,
-          revisions: "2x Putaran Terstruktur",
-          addon: fmtIDR(roundTo50k(core * 0.1)) + " / permintaan",
-          support: "Penyelarasan prioritas"
-        },
-        {
-          id: "black",
-          tag: "BLACK TIER",
-          name: "Black",
-          price: black,
-          revisions: "Prioritas Harian",
-          addon: "Termasuk penyesuaian arah",
-          support: "Pendampingan peluncuran"
-        }
-      ];
+    function applyStaticCopy(t) {
+      document.getElementById("tEyebrow").textContent = t.eyebrow;
+      document.getElementById("tHeroTitle").textContent = t.heroTitle;
+      document.getElementById("tHeroSub").textContent = t.heroSub;
+      document.getElementById("tStep1").textContent = t.step1;
+      document.getElementById("tStep1Sub").textContent = t.step1Sub;
+      document.getElementById("tScaleLabel").textContent = t.scaleLabel;
+      document.getElementById("tScopeLabel").textContent = t.scopeLabel;
+      document.getElementById("tUrgencyLabel").textContent = t.urgencyLabel;
+      document.getElementById("tStep2").textContent = t.step2;
+      document.getElementById("tStep2Sub").textContent = t.step2Sub;
+      document.getElementById("tSheetTitle").textContent = t.sheetTitle;
+      document.getElementById("sheetStatus").textContent = t.sheetStatus;
+      document.getElementById("tClientLabel").textContent = t.clientLabel;
+      document.getElementById("clientName").placeholder = t.clientPh;
+      document.getElementById("tProjectLabel").textContent = t.projectLabel;
+      document.getElementById("projectTitle").placeholder = t.projectPh;
+      document.getElementById("copyDealBtn").textContent = t.copyBtn;
+      document.getElementById("newSerialBtn").textContent = t.serialBtn;
+      document.getElementById("tStep3").textContent = t.step3;
+      document.getElementById("tStep3Sub").textContent = t.step3Sub;
+      document.getElementById("wlBrand").placeholder = t.wlBrandPh;
+      document.getElementById("wlEmail").placeholder = t.wlEmailPh;
+      document.getElementById("tWlBtn").textContent = t.wlBtn;
+
+      t.scales.forEach((s, i) => {
+        document.getElementById(`sName${i}`).textContent = s[0];
+        document.getElementById(`sDesc${i}`).textContent = s[1];
+      });
+      t.scopes.forEach((s, i) => {
+        document.getElementById(`dName${i}`).textContent = s[0];
+        document.getElementById(`dDesc${i}`).textContent = s[1];
+      });
+      t.urgencies.forEach((u, i) => {
+        document.getElementById(`uName${i}`).textContent = u[0];
+        document.getElementById(`uDesc${i}`).textContent = u[1];
+      });
     }
 
-    function renderTiers(tiers) {
+    function renderAll() {
+      const t = i18n[state.lang];
+      applyStaticCopy(t);
+
+      const mult = state.scaleMult * state.urgMult;
+      const coreUSD = roundUSD(state.baseUSD * mult);
+      const coreIDR = roundIDR(state.baseIDR * mult);
+      const tierMults = [1, 1.45, 2.15];
+
+      const computedTiers = t.tiers.map((tier, idx) => {
+        const m = tierMults[idx];
+        const pUSD = roundUSD(coreUSD * m);
+        const pIDR = roundIDR(coreIDR * m);
+        const dpStr = money(pUSD * 0.5, pIDR * 0.5);
+        const addonAmt = money(coreUSD * tier.addRate, coreIDR * tier.addRate);
+        return {
+          ...tier,
+          priceStr: money(pUSD, pIDR),
+          dpStr,
+          addonStr: tier.addText(addonAmt)
+        };
+      });
+
+      const leadTime = t.urgencies[state.urgIdx][2];
       const grid = document.getElementById("tiersGrid");
-      grid.innerHTML = tiers.map((t) => {
-        const isSelected = state.selectedTier === t.id;
-        const dp = roundTo50k(t.price * 0.5);
+      grid.innerHTML = computedTiers.map((tier) => {
+        const isSelected = state.selectedTier === tier.id;
         return `
-          <article class="tier-card ${isSelected ? "selected" : ""}" data-tier="${t.id}">
+          <article class="tier-card ${isSelected ? "selected" : ""}" data-tier="${tier.id}">
             <div>
-              <div class="tier-tag">${t.tag}</div>
-              <div class="tier-name">${t.name}</div>
-              <div class="tier-price">${fmtIDR(t.price)}</div>
-              <div class="tier-dp">Aktivasi awal (DP 50%): ${fmtIDR(dp)}</div>
+              <div class="tier-tag">${tier.tag}</div>
+              <div class="tier-name">${tier.name}</div>
+              <div class="tier-price">${tier.priceStr}</div>
+              <div class="tier-dp">${t.dpLine(tier.dpStr)}</div>
               <ul class="tier-list">
-                <li><span>Estimasi Waktu</span><strong>${state.leadTime}</strong></li>
-                <li><span>Revisi</span><strong>${t.revisions}</strong></li>
-                <li><span>Perubahan Scope</span><strong>${t.addon}</strong></li>
-                <li><span>Dukungan</span><strong>${t.support}</strong></li>
+                <li><span>${t.rows[0]}</span><strong>${leadTime}</strong></li>
+                <li><span>${t.rows[1]}</span><strong>${tier.rev}</strong></li>
+                <li><span>${t.rows[2]}</span><strong>${tier.addonStr}</strong></li>
+                <li><span>${t.rows[3]}</span><strong>${tier.sup}</strong></li>
               </ul>
             </div>
-            <button type="button" class="tier-cta">${isSelected ? "Paket Dipilih" : "Pilih " + t.name}</button>
+            <button type="button" class="tier-cta">${isSelected ? t.selectedCta : t.selectCta(tier.name)}</button>
           </article>
         `;
       }).join("");
@@ -710,30 +903,24 @@
           renderAll();
         });
       });
-    }
 
-    function renderAll() {
-      const tiers = getTiers();
-      const active = tiers.find((t) => t.id === state.selectedTier) || tiers[1];
-      const dp = roundTo50k(active.price * 0.5);
-      const client = state.clientName.trim() || "Klien";
-      const project = state.projectTitle.trim() || state.scopeLabel;
-
+      const active = computedTiers.find((x) => x.id === state.selectedTier) || computedTiers[1];
       document.getElementById("topSerial").textContent = state.serial;
       document.getElementById("sheetCode").textContent = `PROTOCOL · ${state.serial}`;
 
-      renderTiers(tiers);
-
-      const summary = [
-        `KLIEN: ${client}`,
-        `PROYEK: ${project}`,
-        `KONFIGURASI: ${state.scopeLabel} · ${state.scaleLabel} · Jadwal ${state.leadTime} (${state.urgencyLabel})`,
-        `PAKET TERPILIH: ${active.name.toUpperCase()} — ${fmtIDR(active.price)}`,
-        `AKTIVASI KERJA: DP 50% sebesar ${fmtIDR(dp)} sebelum eksekusi dimulai`,
-        `ATURAN RUANG LINGKUP: ${active.revisions}. Perubahan di luar kesepakatan awal dicatat sebagai add-on (${active.addon}).`
-      ].join("\n");
-
-      document.getElementById("dealSummary").textContent = summary;
+      document.getElementById("dealSummary").textContent = t.summary({
+        client: state.clientName.trim() || (state.lang === "en" ? "Client" : "Klien"),
+        project: state.projectTitle.trim() || t.scopes[state.scopeIdx][0],
+        scope: t.scopes[state.scopeIdx][0],
+        scale: t.scales[state.scaleIdx][0],
+        lead: leadTime,
+        urgency: t.urgencies[state.urgIdx][0],
+        tier: active.name,
+        price: active.priceStr,
+        dp: active.dpStr,
+        rev: active.rev,
+        addon: active.addonStr
+      });
     }
 
     document.getElementById("clientName").addEventListener("input", (e) => {
@@ -753,12 +940,13 @@
     });
 
     document.getElementById("copyDealBtn").addEventListener("click", async () => {
+      const t = i18n[state.lang];
       const text = `${document.getElementById("sheetCode").textContent}\n${document.getElementById("dealSummary").textContent}`;
       try {
         await navigator.clipboard.writeText(text);
-        document.getElementById("copyFeedback").textContent = "Ringkasan kesepakatan tersalin.";
+        document.getElementById("copyFeedback").textContent = t.copied;
       } catch (_) {
-        document.getElementById("copyFeedback").textContent = "Pilih teks di atas lalu salin manual.";
+        document.getElementById("copyFeedback").textContent = t.copyFallback;
       }
       setTimeout(() => {
         document.getElementById("copyFeedback").textContent = "";
@@ -767,12 +955,13 @@
 
     document.getElementById("waitlistForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const t = i18n[state.lang];
       const brand = document.getElementById("wlBrand").value.trim();
       const contact = document.getElementById("wlEmail").value.trim();
-      const list = JSON.parse(localStorage.getItem("vex_da_waitlist") || "[]");
-      list.push({ brand, contact, serial: state.serial, time: new Date().toISOString() });
-      localStorage.setItem("vex_da_waitlist", JSON.stringify(list));
-      document.getElementById("wlFeedback").textContent = `Tercatat di urutan #${list.length} untuk ${brand}.`;
+      const list = JSON.parse(localStorage.getItem("vex_global_waitlist") || "[]");
+      list.push({ brand, contact, lang: state.lang, serial: state.serial, time: new Date().toISOString() });
+      localStorage.setItem("vex_global_waitlist", JSON.stringify(list));
+      document.getElementById("wlFeedback").textContent = t.wlJoined(list.length, brand);
       e.target.reset();
     });
 
