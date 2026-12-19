@@ -545,15 +545,15 @@
       <div class="control-row">
         <span class="control-label" id="tScopeLabel">Deliverable Architecture</span>
         <div class="seg-group" id="scopeGroup">
-          <button type="button" class="seg-btn" data-idx="0" data-usd="1400" data-idr="3500000">
+          <button type="button" class="seg-btn" data-idx="0" data-usd="75" data-idr="500000">
             <span class="seg-name" id="dName0">Visual Identity</span>
             <span class="seg-desc" id="dDesc0">Brand system & production-ready assets</span>
           </button>
-          <button type="button" class="seg-btn active" data-idx="1" data-usd="2600" data-idr="6500000">
+          <button type="button" class="seg-btn active" data-idx="1" data-usd="150" data-idr="900000">
             <span class="seg-name" id="dName1">Design + Flagship Web</span>
             <span class="seg-desc" id="dDesc1">Responsive web built to convert</span>
           </button>
-          <button type="button" class="seg-btn" data-idx="2" data-usd="4500" data-idr="11000000">
+          <button type="button" class="seg-btn" data-idx="2" data-usd="250" data-idr="1500000">
             <span class="seg-name" id="dName2">Full Product System</span>
             <span class="seg-desc" id="dDesc2">End-to-end architecture & handoff</span>
           </button>
@@ -628,8 +628,8 @@
   </div>
 
   <script>
-    const roundUSD = (n) => Math.round(n / 50) * 50;
-    const roundIDR = (n) => Math.round(n / 50000) * 50000;
+    const roundUSD = (n) => Math.round(n / 5) * 5;
+    const roundIDR = (n) => Math.round(n / 25000) * 25000;
     const fmtUSD = (n) => "$" + Math.round(n).toLocaleString("en-US");
     const fmtIDR = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
@@ -761,8 +761,8 @@
       scaleIdx: 1,
       scaleMult: 1,
       scopeIdx: 1,
-      baseUSD: 2600,
-      baseIDR: 6500000,
+      baseUSD: 150,
+      baseIDR: 900000,
       urgIdx: 0,
       urgMult: 1,
       selectedTier: "pro",
