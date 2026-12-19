@@ -654,9 +654,9 @@
         ],
         urgencyLabel: "Turnaround Priority",
         urgencies: [
-          ["Standard", "Measured production schedule", "14–21 Days"],
-          ["Express", "Priority queue acceleration", "7 Days"],
-          ["Rush", "Displaces active studio slots", "48–72 Hours"]
+          ["Standard", "Measured production schedule", "3–5 Days"],
+          ["Express", "Priority queue acceleration", "48–72 Hours"],
+          ["Rush", "Displaces active studio slots", "24–48 Hours"]
         ],
         step2: "02 · Structured Proposals",
         step2Sub: "Auto-calibrated from context above",
@@ -681,8 +681,8 @@
         selectCta: (name) => `Select ${name}`,
         selectedCta: "Selected Tier",
         tiers: [
-          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1 Minor Round", addRate: 0.12, addText: (a) => `${a} / request`, sup: "Standard handoff" },
-          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2 Structured Rounds", addRate: 0.10, addText: (a) => `${a} / request`, sup: "Priority alignment" },
+          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1 Minor Round", addRate: 0.15, addText: (a) => `${a} / request`, sup: "Standard handoff" },
+          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2 Structured Rounds", addRate: 0.15, addText: (a) => `${a} / request`, sup: "Priority alignment" },
           { id: "black", tag: "BLACK TIER", name: "Black", rev: "Daily Priority", addRate: 0, addText: () => "Direction pivots included", sup: "Dedicated launch support" }
         ],
         summary: (d) => [
@@ -714,9 +714,9 @@
         ],
         urgencyLabel: "Tingkat Urgensi Tenggat",
         urgencies: [
-          ["Standar", "Jadwal normal terukur", "14–21 Hari"],
-          ["Ekspres", "Prioritas antrean dipercepat", "7 Hari"],
-          ["Darurat", "Menggeser slot jadwal aktif", "48–72 Jam"]
+          ["Standar", "Jadwal normal terukur", "3–5 Hari"],
+          ["Ekspres", "Prioritas antrean dipercepat", "48–72 Jam"],
+          ["Darurat", "Menggeser slot jadwal aktif", "24–48 Jam"]
         ],
         step2: "02 · Pilih Paket Penawaran",
         step2Sub: "Otomatis dikalibrasi dari pilihan di atas",
@@ -741,8 +741,8 @@
         selectCta: (name) => `Pilih ${name}`,
         selectedCta: "Paket Dipilih",
         tiers: [
-          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1x Putaran Minor", addRate: 0.12, addText: (a) => `${a} / permintaan`, sup: "Serah terima standar" },
-          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2x Putaran Terstruktur", addRate: 0.10, addText: (a) => `${a} / permintaan`, sup: "Penyelarasan prioritas" },
+          { id: "core", tag: "ESSENTIAL", name: "Core", rev: "1x Putaran Minor", addRate: 0.15, addText: (a) => `${a} / permintaan`, sup: "Serah terima standar" },
+          { id: "pro", tag: "RECOMMENDED", name: "Pro", rev: "2x Putaran Terstruktur", addRate: 0.15, addText: (a) => `${a} / permintaan`, sup: "Penyelarasan prioritas" },
           { id: "black", tag: "BLACK TIER", name: "Black", rev: "Prioritas Harian", addRate: 0, addText: () => "Termasuk penyesuaian arah", sup: "Pendampingan peluncuran" }
         ],
         summary: (d) => [
@@ -865,7 +865,7 @@
         const pUSD = roundUSD(coreUSD * m);
         const pIDR = roundIDR(coreIDR * m);
         const dpStr = money(pUSD * 0.5, pIDR * 0.5);
-        const addonAmt = money(coreUSD * tier.addRate, coreIDR * tier.addRate);
+        const addonAmt = money(pUSD * tier.addRate, pIDR * tier.addRate);
         return {
           ...tier,
           priceStr: money(pUSD, pIDR),
