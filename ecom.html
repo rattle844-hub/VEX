@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEX — E-Com Margin Stress-Test</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #13171d;
+      --border: #232a34;
+      --text: #eef2f6;
+      --muted: #8b96a5;
+      --accent: #3b82f6;
+      --safe: #10b981;
+      --watch: #f59e0b;
+      --cut: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+    }
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 99px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input[type="number"] {
+      width: 100%;
+      background: #0d1015;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+    input[type="number"]:focus { border-color: var(--accent); }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .pill {
+      flex: 1;
+      background: #0d1015;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .toggle-line input { transform: scale(1.2); }
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+    .badge.safe { background: rgba(16,185,129,0.18); color: var(--safe); }
+    .badge.watch { background: rgba(245,158,11,0.18); color: var(--watch); }
+    .badge.cut { background: rgba(239,68,68,0.18); color: var(--cut); }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metric-box {
+      background: #0d1015;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .metric-box .k { font-size: 11px; color: var(--muted); }
+    .metric-box .v { font-size: 18px; font-weight: 800; margin-top: 3px; }
+    .summary {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      background: #0d1015;
+      border-left: 3px solid var(--accent);
+      padding: 9px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      width: 100%;
+      background: var(--text);
+      color: #0b0d10;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">VEX // STRESS-TEST</div>
+      <div class="tag">E-COM PRESET</div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>Selling Price ($)</label>
+          <input id="price" type="number" value="75" step="0.01" />
+        </div>
+        <div>
+          <label>COGS ($)</label>
+          <input id="cogs" type="number" value="25" step="0.01" />
+        </div>
+        <div>
+          <label>Fees & Ship ($)</label>
+          <input id="fees" type="number" value="10" step="0.01" />
+        </div>
+        <div>
+          <label>Daily Ad Spend ($)</label>
+          <input id="adspend" type="number" value="200" step="1" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Refund Rate Spike</label>
+        <div class="btn-row" id="refundBtns">
+          <button class="pill active" data-val="0.03">3% Base</button>
+          <button class="pill" data-val="0.08">8% Stress</button>
+          <button class="pill" data-val="0.12">12% Severe</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Payout Hold (Days)</label>
+        <div class="btn-row" id="holdBtns">
+          <button class="pill active" data-val="7">7 Days</button>
+          <button class="pill" data-val="14">14 Days</button>
+          <button class="pill" data-val="21">21 Days</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>Partial Refund Severity (% kept refunded, default 100%)</label>
+        <input id="severity" type="number" value="100" min="0" max="100" step="5" />
+      </div>
+
+      <div class="toggle-line">
+        <span>Fees & shipping non-refundable</span>
+        <input id="nonRefFees" type="checkbox" checked />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">DECISION OUTPUT</span>
+        <span id="statusBadge" class="badge safe">SAFE</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="k">Unit Margin (Pre-Ad)</div>
+          <div class="v" id="unitMargin">$0.00</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">Break-Even ROAS</div>
+          <div class="v" id="beRoas">0.00x</div>
+        </div>
+        <div class="metric-box" style="grid-column: span 2;">
+          <div class="k">Min. Cash Buffer (Hold + Refund Hit)</div>
+          <div class="v" id="cashBuffer">$0</div>
+        </div>
+      </div>
+
+      <div class="summary" id="summaryText"></div>
+      <button class="copy-btn" id="copyBtn">Copy Summary for DM / Reply</button>
+    </div>
+  </div>
+
+  <script>
+    let refundRate = 0.03;
+    let holdDays = 7;
+
+    const $ = (id) => document.getElementById(id);
+
+    function calc() {
+      const P = Math.max(0, parseFloat($('price').value) || 0);
+      const C = Math.max(0, parseFloat($('cogs').value) || 0);
+      const F = Math.max(0, parseFloat($('fees').value) || 0);
+      const A = Math.max(0, parseFloat($('adspend').value) || 0);
+      const sevRaw = parseFloat($('severity').value);
+      const severity = isNaN(sevRaw) ? 1 : Math.min(100, Math.max(0, sevRaw)) / 100;
+      const nonRefFees = $('nonRefFees').checked;
+
+      // Effective refund loss per order
+      const revAfterRefund = P * (1 - refundRate * severity);
+      const feeCost = nonRefFees ? F : F * (1 - refundRate * severity);
+      const margin = revAfterRefund - C - feeCost;
+
+      const beRoasVal = margin > 0 ? P / margin : null;
+
+      // Estimate daily orders at break-even ad efficiency to size cash buffer
+      const estOrdersPerDay = P > 0 ? (A * (beRoasVal || 2)) / P : 0;
+      const refundHit = estOrdersPerDay * holdDays * (P * refundRate * severity);
+      const cashBuffer = (A * holdDays) + refundHit;
+
+      $('unitMargin').textContent = `$${margin.toFixed(2)}`;
+      $('beRoas').textContent = beRoasVal ? `${beRoasVal.toFixed(2)}x` : 'NEG / CUT';
+      $('cashBuffer').textContent = `$${Math.round(cashBuffer).toLocaleString()}`;
+
+      let status = 'SAFE';
+      let cls = 'safe';
+      let note = '';
+
+      if (margin <= 0 || !beRoasVal) {
+        status = 'CUT SKU';
+        cls = 'cut';
+        note = `At ${(refundRate*100).toFixed(0)}% refunds (${(severity*100).toFixed(0)}% severity), unit margin is negative ($${margin.toFixed(2)}). Stop ad spend immediately.`;
+      } else if (beRoasVal > 2.5 || refundRate >= 0.08) {
+        status = 'WATCH';
+        cls = 'watch';
+        note = `At ${(refundRate*100).toFixed(0)}% refunds, you need ${beRoasVal.toFixed(2)}x ROAS just to break even. Hold scaling until $${Math.round(cashBuffer).toLocaleString()} cash buffer is safe for ${holdDays}d hold.`;
+      } else {
+        status = 'SAFE';
+        cls = 'safe';
+        note = `Margin holds at $${margin.toFixed(2)}/unit (${beRoasVal.toFixed(2)}x BE-ROAS). Keep at least $${Math.round(cashBuffer).toLocaleString()} cash buffer for ${holdDays}d payouts.`;
+      }
+
+      const badge = $('statusBadge');
+      badge.textContent = status;
+      badge.className = `badge ${cls}`;
+      $('summaryText').textContent = note;
+    }
+
+    document.querySelectorAll('#refundBtns .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#refundBtns .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        refundRate = parseFloat(btn.dataset.val);
+        calc();
+      });
+    });
+
+    document.querySelectorAll('#holdBtns .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#holdBtns .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        holdDays = parseInt(btn.dataset.val, 10);
+        calc();
+      });
+    });
+
+    ['price', 'cogs', 'fees', 'adspend', 'severity', 'nonRefFees'].forEach(id => {
+      $(id).addEventListener('input', calc);
+      $(id).addEventListener('change', calc);
+    });
+
+    $('copyBtn').addEventListener('click', () => {
+      const text = `VEX Stress-Test [${$('statusBadge').textContent}]: ${$('summaryText').textContent}`;
+      navigator.clipboard.writeText(text).then(() => {
+        $('copyBtn').textContent = 'Copied!';
+        setTimeout(() => $('copyBtn').textContent = 'Copy Summary for DM / Reply', 1500);
+      });
+    });
+
+    calc();
+  </script>
+</body>
+</html>
